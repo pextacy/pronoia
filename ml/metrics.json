@@ -1,0 +1,61 @@
+{
+  "samples": 96050,
+  "class_counts": [
+    59239,
+    32362,
+    4449
+  ],
+  "test_accuracy": 0.7711687951138256,
+  "test_balanced_accuracy": 0.45205128789831245,
+  "test_macro_f1": 0.46275806190039165,
+  "class_weight_power": 0.75,
+  "majority_class_baseline": 0.747917823431427,
+  "confusion_test": [
+    [
+      1125,
+      1888,
+      257
+    ],
+    [
+      637,
+      9954,
+      185
+    ],
+    [
+      59,
+      271,
+      32
+    ]
+  ],
+  "labels": {
+    "0": "CALM",
+    "1": "VOLATILE",
+    "2": "TOXIC"
+  },
+  "label_rules": {
+    "TOXIC": "sign(r_t) * (tick[t+10] - tick[t]) > 1.5 * sigma_200 * sqrt(10)",
+    "VOLATILE": "mean |r| over next 20 swaps > 80th percentile of the training split (2.95 ticks)"
+  },
+  "int_vs_float_agreement": 0.9996529705719045,
+  "int_test_accuracy": 0.7712382009994447,
+  "int_test_macro_f1": 0.46275738146350576,
+  "int_test_balanced_accuracy": 0.4520112169739114,
+  "confusion_test_int": [
+    [
+      1124,
+      1890,
+      256
+    ],
+    [
+      638,
+      9956,
+      182
+    ],
+    [
+      59,
+      271,
+      32
+    ]
+  ],
+  "gate": 0.98
+}

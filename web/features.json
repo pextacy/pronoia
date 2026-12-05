@@ -1,0 +1,906 @@
+{
+ "features": [
+  {
+   "area": "Reflex",
+   "feature": "STOP fires once + latency measured",
+   "test": "test_stopFiresOnceAndMeasuresLatency",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "TAKE profit",
+   "test": "test_takeProfit",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "TRAIL tightened in TOXIC (real replay)",
+   "test": "test_replayToxicTightensTrail",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "HF_GUARD deleverage",
+   "test": "test_hfGuardDeleverages",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "HF soft line only in TOXIC",
+   "test": "test_hfSoftLineOnlyInToxic",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "BUY_DIP",
+   "test": "test_buyDipBuysEth",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "BUY_DIP waits while TOXIC",
+   "test": "test_buyDipWaitsWhileToxic",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "RANGE exit",
+   "test": "test_rangeExitsOnTheUpside",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "OCO bracket",
+   "test": "test_bracketStopLegFiresAndClosesTake",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "bracket cancel refunds once",
+   "test": "test_bracketCancelRefundsOnce",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "take-profit ladder",
+   "test": "test_ladderFiresLegByLeg",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "expiry blocks execution + refunds",
+   "test": "test_expiryRefundsAndBlocksExecution",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "anyone can expire",
+   "test": "test_anyoneCanExpire",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "amend trigger",
+   "test": "test_amendMovesTheLevel",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "K-swap confirmation (anti-wick)",
+   "test": "test_confirmNeedsConsecutiveSwaps",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "cross-chain trigger",
+   "test": "test_crossChainTriggerFiresFromRemotePool",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "cross-chain freshness (maxAge) + re-arm",
+   "test": "test_crossChainTooOldRearms",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "per-owner cap + triggersOf + cancelAll",
+   "test": "test_ownerLimitAndCancelAll",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "guardian pauses opening only",
+   "test": "test_guardianPausesOpeningOnly",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "proceeds fee (<=1%) + withdraw",
+   "test": "test_feeIsTakenAndWithdrawn",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "rescue never touches escrow",
+   "test": "test_rescueNeverTouchesEscrow",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "prepaid gas fee (self-funding)",
+   "test": "test_prepaidGasFeeIsCharged",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "missing gas credit never blocks a fire",
+   "test": "test_missingGasCreditNeverBlocksAFire",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "transient skip re-arms",
+   "test": "test_notCrossedIsSkippedAndRearmed",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "MAX_FIRES deferral",
+   "test": "test_maxFiresDefersRest",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "forged callbacks rejected",
+   "test": "test_executorRejectsForgedCallbacks",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "lender collateral withdraw",
+   "test": "test_lenderCollateralRoundTrip",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "worst-case react() < 900k",
+   "test": "test_reactWorstCaseGas",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "MLP == integer sim (golden vectors)",
+   "test": "test_GoldenVectors",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "feature trace == sim",
+   "test": "test_GoldenTrace",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "weights hash pinned",
+   "test": "test_WeightsHash",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "Nous step gas",
+   "test": "test_nousStepGas",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "confidence margin (owner-only)",
+   "test": "test_marginIsOwnerOnly",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "per-market regime stats",
+   "test": "test_statsCountEverySwap",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "regime push to destination oracle",
+   "test": "test_replayPushesEveryChange",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "out-of-order push ignored",
+   "test": "test_oldPushIsIgnored",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "only the RC can push",
+   "test": "test_onlyTheReactiveContractCanPush",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "time-in-regime + freshness",
+   "test": "test_timeInRegimeAndFreshness",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "listener fan-out, failure isolated",
+   "test": "test_brokenListenerCannotBlockUpdates",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "listener cap/removal",
+   "test": "test_listenerCapAndRemoval",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "regime-based fee policy",
+   "test": "test_feeFollowsRegime",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "stale regime fee fallback",
+   "test": "test_staleRegimeFallsBack",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "pool charges policy fee",
+   "test": "test_poolChargesThePolicyFee",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "DCA on cron",
+   "test": "test_dcaRunsOnCronAndRespectsEvery",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "DCA deferred in TOXIC",
+   "test": "test_dcaDeferredWhileToxic",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "price-capped DCA",
+   "test": "test_cappedDcaWaitsForPrice",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "paycheck SPLIT",
+   "test": "test_splitPaysByBpsAndRejectsDuplicateRef",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "owner top-up is not a paycheck",
+   "test": "test_ownerDepositIsNotAPaycheck",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "RECURRING payment + maxRuns",
+   "test": "test_recurringPaysAndCompletes",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "REBALANCE on drift",
+   "test": "test_rebalanceOnDrift",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "REBALANCE min interval",
+   "test": "test_rebalanceHonoursMinInterval",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "PRICE_EXIT",
+   "test": "test_priceExitSellsBelowFloor",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "ALLOWANCE pull per period",
+   "test": "test_allowancePullsPerPeriod",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "DEADMAN arm/cancel/succession",
+   "test": "test_deadmanArmsCancelsThenSucceeds",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "linked succession across vaults/chains",
+   "test": "test_linkedSuccessionFollowsTheSource",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "linked succession refused if owner active",
+   "test": "test_linkedSuccessionRefusedWhileOwnerActiveThere",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "BREAKER freeze, guardian unfreeze",
+   "test": "test_breakerFreezesAndOnlyGuardianUnfreezes",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "stolen-key review window",
+   "test": "test_thiefDeadmanWaitsReviewWindowAndGuardianFreezes",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "recurring trips breaker",
+   "test": "test_recurringTripsTheBreaker",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "withdrawal allowlist",
+   "test": "test_allowlistBlocksUnknownDestinations",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "allowlist loosening delayed",
+   "test": "test_loosenWaitsForTheBreakerWindow",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "deposit + holdings mirror",
+   "test": "test_depositAndPokeUpdateHoldings",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "native ETH breaker",
+   "test": "test_ethOutflowsTripAnEthBreaker",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "ETH to heirs",
+   "test": "test_ethGoesToHeirs",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "sweep stray tokens",
+   "test": "test_sweepOnlyStrayTokens",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "amend order",
+   "test": "test_amendChangesScheduleEverywhere",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "pause/resume order",
+   "test": "test_pausedOrderIsNotProposed",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "recovery address",
+   "test": "test_recoveryTakesOverAfterSilence",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "recovery blocked while frozen",
+   "test": "test_recoveryBlockedWhileFrozen",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "skip back-off then retry",
+   "test": "test_dcaSkipBacksOffInsteadOfRetryingEveryTick",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "cron cadence switch / off",
+   "test": "test_setCronSwitchesAndStops",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "callback gas fits limits",
+   "test": "test_callbackGasFitsLimits",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "FundingLow warning",
+   "test": "test_fundingLowSignalsOncePerDip",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "RC pause/resume",
+   "test": "test_pauseResume",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "all event topics distinct",
+   "test": "test_allTopicsDistinct",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "two-step ownership of reactive contracts",
+   "test": "PlatformTest.test_twoStepOwnershipOfReactive",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "callback budget per time window",
+   "test": "PlatformTest.test_callbackBudgetDropsInsteadOfReverting",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "react/callback counters + status()",
+   "test": "PlatformTest.test_reactiveCountersAndStatus",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "registry: versions + lookup by name/address",
+   "test": "PlatformTest.test_registryVersionsAndLookup",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "registry: deprecate + paginated listing",
+   "test": "PlatformTest.test_registryDeprecateAndListing",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "registry: writers + two-step admin",
+   "test": "PlatformTest.test_registryWritersAndAdmin",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "lens: batch reads for the dashboard",
+   "test": "PlatformTest.test_lensBatchReads",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "pool TWAP (time-weighted tick)",
+   "test": "PlatformTest.test_twapTracksTimeWeightedTick",
+   "pass": true
+  },
+  {
+   "area": "Core",
+   "feature": "bounded observation ring",
+   "test": "PlatformTest.test_twapObservationOncePerBlock",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "TWAP guard vs manipulated spot (re-arms)",
+   "test": "PlatformTest.test_twapGuardSkipsManipulatedSpotAndRearms",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "operators manage, never take funds",
+   "test": "PlatformTest.test_operatorManagesButCannotTakeFunds",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "transfer trigger (bracket moves whole)",
+   "test": "PlatformTest.test_transferTriggerMovesBracketAndProceeds",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "labels + batch trigger read",
+   "test": "PlatformTest.test_labelsAndBatchRead",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "executor lifetime stats",
+   "test": "PlatformTest.test_executorStatsCountEveryOutcome",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "two-step admin + TWAP window",
+   "test": "PlatformTest.test_twoStepAdminAndTwapWindow",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "latency histogram, lookup, recent",
+   "test": "PlatformTest.test_latencyHistogramAndPercentiles",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "on-chain p50/p95",
+   "test": "PlatformTest.test_latencyPercentileBuckets",
+   "pass": true
+  },
+  {
+   "area": "Reflex",
+   "feature": "lender top-up + borrow more",
+   "test": "PlatformTest.test_lenderAddCollateralAndBorrowMore",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "regime at a past time",
+   "test": "PlatformTest.test_oracleRegimeAtReadsHistory",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "confidence + stale-safe read",
+   "test": "PlatformTest.test_oracleConfidenceAndSafeRead",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "per-pool fee override",
+   "test": "PlatformTest.test_feePolicyPerPoolOverride",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "on-chain model card (hash, metrics)",
+   "test": "PlatformTest.test_modelCardPinsWeightsAndMetrics",
+   "pass": true
+  },
+  {
+   "area": "Nous",
+   "feature": "model as a public view (batch, margin)",
+   "test": "PlatformTest.test_modelCardRunsTheSameNetwork",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "panic pause of every order",
+   "test": "OrdersToolsTest.test_pauseAllPausesEverythingButTheBreaker",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "batch withdraw",
+   "test": "OrdersToolsTest.test_withdrawManyFollowsWithdrawRules",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "succession timeline view",
+   "test": "OrdersToolsTest.test_successionStatusTimeline",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "active order list + labels",
+   "test": "OrdersToolsTest.test_activeOrdersAndLabels",
+   "pass": true
+  },
+  {
+   "area": "Orders",
+   "feature": "vaults per owner + pagination",
+   "test": "OrdersToolsTest.test_hubIndexesVaultsPerOwner",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "threat feed curators flag/clear",
+   "test": "SentinelTest.test_feedCuratorsFlagAndClear",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "guarded allowance caps spending",
+   "test": "SentinelTest.test_grantCapsSpending",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "per-period cap resets",
+   "test": "SentinelTest.test_periodCapResets",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "grant expiry",
+   "test": "SentinelTest.test_grantExpires",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "owner revoke / revokeAll",
+   "test": "SentinelTest.test_ownerRevokeAndRevokeAll",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "flag on one chain blocks every chain",
+   "test": "SentinelTest.test_flagOnOneChainBlocksEveryChain",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "severity threshold",
+   "test": "SentinelTest.test_lowSeverityIsIgnored",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "clear unblocks everywhere",
+   "test": "SentinelTest.test_clearUnblocksEverywhere",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "forged block rejected",
+   "test": "SentinelTest.test_onlyReactiveCanBlock",
+   "pass": true
+  },
+  {
+   "area": "Sentinel",
+   "feature": "bounded feeds/guards",
+   "test": "SentinelTest.test_registrationBounds",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "price-above alert",
+   "test": "AlertsTest.test_priceAboveFires",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "price-below alert",
+   "test": "AlertsTest.test_priceBelowFires",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "regime alert from the oracle",
+   "test": "AlertsTest.test_regimeAlertFiresOnOracleUpdate",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "percentage-move alert",
+   "test": "AlertsTest.test_moveBpsAlertFires",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "repeating alert + cooldown",
+   "test": "AlertsTest.test_repeatingAlertRespectsCooldown",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "alert expiry",
+   "test": "AlertsTest.test_expiredAlertIsSkippedAndRetired",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "hook call, failure isolated",
+   "test": "AlertsTest.test_hookIsCalledAndFailureIsIsolated",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "per-owner cap + pagination",
+   "test": "AlertsTest.test_ownerCapAndPagination",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "forged fire rejected",
+   "test": "AlertsTest.test_onlyReactiveCanFire",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "MAX_FIRES deferral",
+   "test": "AlertsTest.test_maxFiresDefersRest",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "armed cap per book",
+   "test": "AlertsTest.test_rejectsBeyondMaxArmed",
+   "pass": true
+  },
+  {
+   "area": "Alerts",
+   "feature": "worst-case react() < 900k",
+   "test": "AlertsTest.test_reactWorstCaseGas",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "lost Reflex callback re-arms after timeout",
+   "test": "test_lostCallbackRearmsAfterTimeout",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "lost alert fire re-arms after timeout",
+   "test": "test_lostFireRearmsAfterTimeout",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "HF guard closes when loan repaid",
+   "test": "test_hfGuardClosesWhenLoanRepaid",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "HF guard closes when guardian changes",
+   "test": "test_hfGuardClosesWhenGuardianChanges",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "HF guard follows a riskier loan",
+   "test": "test_hfGuardFollowsRiskierLoan",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "per-owner cap per Reflex market",
+   "test": "test_ownerCapPerMarket",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "per-owner cap per alert book",
+   "test": "test_ownerCapPerBook",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "price-watch cap per vault",
+   "test": "test_vaultWatchCap",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "new flag re-blocks after admin unblock",
+   "test": "test_newFeedFlagReblocksAfterAdminUnblock",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "removed curator cannot clear",
+   "test": "test_removedCuratorCannotClear",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "Sentinel RC counts reacts / funding",
+   "test": "test_sentinelCountsReacts",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "breaker not flushed by dust withdrawals",
+   "test": "test_breakerNotFlushedByDustWithdrawals",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "breaker window slides out",
+   "test": "test_breakerWindowSlidesOut",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "ping disarms every dead-man switch",
+   "test": "test_pingDisarmsEveryDeadman",
+   "pass": true
+  },
+  {
+   "area": "Hardening",
+   "feature": "tick price at extreme ticks",
+   "test": "test_priceAtExtremeTicks",
+   "pass": true
+  }
+ ],
+ "suites": {
+  "AlertsTest": {
+   "file": "test/Alerts.t.sol",
+   "tests": 16,
+   "passed": 16
+  },
+  "EventConfigTest": {
+   "file": "test/EventConfig.t.sol",
+   "tests": 6,
+   "passed": 6
+  },
+  "NousOracleTest": {
+   "file": "test/NousOracle.t.sol",
+   "tests": 10,
+   "passed": 10
+  },
+  "NousParityTest": {
+   "file": "test/NousParity.t.sol",
+   "tests": 4,
+   "passed": 4
+  },
+  "OrdersTest": {
+   "file": "test/Orders.t.sol",
+   "tests": 34,
+   "passed": 34
+  },
+  "OrdersKindsTest": {
+   "file": "test/OrdersKinds.t.sol",
+   "tests": 27,
+   "passed": 27
+  },
+  "OrdersToolsTest": {
+   "file": "test/OrdersTools.t.sol",
+   "tests": 5,
+   "passed": 5
+  },
+  "PlatformTest": {
+   "file": "test/Platform.t.sol",
+   "tests": 23,
+   "passed": 23
+  },
+  "ReflexTest": {
+   "file": "test/Reflex.t.sol",
+   "tests": 19,
+   "passed": 19
+  },
+  "ReflexOptionsTest": {
+   "file": "test/ReflexOptions.t.sol",
+   "tests": 25,
+   "passed": 25
+  },
+  "SentinelTest": {
+   "file": "test/Sentinel.t.sol",
+   "tests": 15,
+   "passed": 15
+  },
+  "TickLibTest": {
+   "file": "test/TickLib.t.sol",
+   "tests": 2,
+   "passed": 2
+  }
+ }
+}

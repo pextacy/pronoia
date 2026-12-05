@@ -1,0 +1,20 @@
+{
+  "name": "pronoia-latency-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Pronoia latency report and evidence collector (read-only RPC tooling).",
+  "scripts": {
+    "report": "tsx report.ts",
+    "evidence": "tsx ../evidence/collect.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "lasna": { "id": 5318007, "name": "Reactive Lasna", "rpc": ["https://lasna-rpc.rnk.dev/"], "explorer": "https://lasna.reactscan.net", "blockTimeMs": 1000, "system": "0x8888888888888888888888888888888888888888" },
+  "unichain_sepolia": { "id": 1301, "name": "Unichain Sepolia", "rpc": ["https://sepolia.unichain.org", "https://unichain-sepolia-rpc.publicnode.com"], "explorer": "https://sepolia.uniscan.xyz", "blockTimeMs": 1000 },
+  "base_sepolia": { "id": 84532, "name": "Base Sepolia", "rpc": ["https://sepolia.base.org", "https://base-sepolia-rpc.publicnode.com"], "explorer": "https://sepolia.basescan.org", "blockTimeMs": 2000 },
+  "sepolia": { "id": 11155111, "name": "Ethereum Sepolia", "rpc": ["https://ethereum-sepolia-rpc.publicnode.com"], "explorer": "https://sepolia.etherscan.io", "blockTimeMs": 12000 }
+}

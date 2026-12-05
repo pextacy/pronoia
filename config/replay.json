@@ -1,0 +1,274 @@
+{
+ "source": {
+  "pool": "Uniswap v3 USDC/WETH 0.05% (Ethereum mainnet)",
+  "rows": [
+   18926,
+   18978
+  ],
+  "first_block": 26481444,
+  "last_block": 26481458
+ },
+ "expected": "-011111111111111111111111000000000000000222220000000",
+ "steps": [
+  {
+   "L": "5081083277604713580724224",
+   "zeroForOne": false,
+   "amountIn": "5651511085222666960896"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "126663728969951145"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "232412822291144933376"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "31015629467955268"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "592081533479498547200"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "30190785291047768"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "92733969127128416256"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "52146509995379961"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "92495203839651627008"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "30735384213247714"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "92549005444320215040"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "30728832772705779"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "91005000393017131008"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "29527824436315962"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "85262554541051887616"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "30295380274975069"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "91917352730633797632"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "29290193961442031"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "84606887869885874176"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "30045842948852316"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "90498914928481468416"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "30046353760949308"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "90508298881630617600"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "30048303374322362"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "90145846490110836736"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "29923084544031471"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "90138211929654181888"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "72415828952356767"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "90508822958646362112"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "8845455716695504060416"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "28234788913015512"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "88721430925842497536"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "29448688195552366"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "86657273286654181376"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "28778901656134682"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "86649502776756928512"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "28741565193721794"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "86616133764117643264"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "28729400535121411"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "8127099145638597000"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "9096450000000000000"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "9437040043986000019456"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "27099872950322563383296"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "74489517021526343680"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "23822574192496607"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "71694382494021238784"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "22777453092164026"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "68534367524599619584"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "24317392196583019"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "73205268581702189056"
+  },
+  {
+   "L": "0",
+   "zeroForOne": true,
+   "amountIn": "24282923353534233"
+  },
+  {
+   "L": "0",
+   "zeroForOne": false,
+   "amountIn": "73049129334304497664"
+  }
+ ]
+}

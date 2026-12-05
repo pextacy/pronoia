@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pronoia · on-chain dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23e8dcc4' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%235fd3b0'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1><a href="#/" class="home">Pronoia</a> <span class="greek">πρόνοια</span></h1>
+      <p class="tag">Stop-losses, standing orders, approval guards and alerts that run without keeper bots, driven by a neural network inside a Reactive Network contract.</p>
+    </div>
+    <div class="honest">
+      <span class="pill warn" title="Reactive Lasna, Unichain Sepolia and Base Sepolia only">testnet</span>
+      <span class="pill warn" title="Pools and tokens are ours; a script replays recorded mainnet flow">scripted prices</span>
+      <span class="pill" title="This page sends no transactions">read-only</span>
+    </div>
+  </header>
+
+  <nav class="pages" id="nav">
+    <a href="#/" data-page="overview">Overview</a>
+    <a href="#/nous" data-page="nous">Nous</a>
+    <a href="#/reflex" data-page="reflex">Reflex</a>
+    <a href="#/orders" data-page="orders">Standing orders</a>
+    <a href="#/sentinel" data-page="sentinel">Sentinel</a>
+    <a href="#/alerts" data-page="alerts">Alerts</a>
+    <a href="#/network" data-page="network">Network</a>
+    <a href="#/contracts" data-page="contracts">Contracts</a>
+    <a href="#/events" data-page="events">Events</a>
+    <a href="#/config" data-page="config">Config</a>
+    <a href="#/tests" data-page="tests">Tests</a>
+  </nav>
+
+  <section class="statusbar" id="status">
+    <div class="loading">Loading deployments…</div>
+  </section>
+  <div class="banner" id="deploy-banner" hidden></div>
+
+  <!-- ============================================================ OVERVIEW -->
+  <main data-page="overview">
+    <section class="panel span-all">
+      <div class="panel-head">
+        <h2>One loop, three chains</h2>
+      </div>
+      <ol class="flow">
+        <li><b>Origin event</b><span>A swap in a Pronoia pool, a vault deposit, a flag on a threat feed, or a cron tick. Plain logs on Unichain Sepolia, Base Sepolia or Lasna.</span></li>
+        <li><b>react() on Lasna</b><span>The reactive contract receives the log, updates its mirror of user settings, runs the Nous model on swaps and decides whether anything is due. It cannot move funds.</span></li>
+        <li><b>Callback</b><span>Reactive Network calls the destination contract through the chain's callback proxy, with the reactive contract's address injected as the first argument.</span></li>
+        <li><b>Destination re-checks</b><span>The executor, vault hub, guard or alert book checks again with its own time, prices and balances. If anything no longer holds, it logs a skip and nothing moves.</span></li>
+      </ol>
+      <p class="note">Configuration is event-sourced: users change settings with ordinary transactions on the destination chain, and those logs are the only input the reactive side has. An owner key on the reactive side cannot touch user funds.</p>
+    </section>
+
+    <section class="panel span-all">
+      <div class="panel-head"><h2>Right now</h2></div>
+      <div class="kpis" id="ov-kpis"></div>
+    </section>
+
+    <section class="panel span-all">
+      <div class="panel-head"><h2>Modules</h2></div>
+      <div class="modules">
+        <a class="module" href="#/nous"><h3>Nous</h3><p>An 8→12→3 integer MLP inside <code>react()</code> labels each swap CALM, VOLATILE or TOXIC. The label changes how stops fire, pauses DCA and sets the pool fee.</p><span class="track">Reactive Meets AI</span></a>
+        <a class="module" href="#/reflex"><h3>Reflex</h3><p>Stop, take-profit, trailing, range, buy-the-dip and loan-health triggers fired by pool swaps, with loop latency measured on-chain.</p><span class="track">Every Second Counts</span></a>
+        <a class="module" href="#/orders"><h3>Standing orders</h3><p>A personal vault that runs DCA, paycheck splits, recurring payments, rebalancing, a dead-man switch to heirs and a spending breaker.</p><span class="track">Set It and Forget It</span></a>
+        <a class="module" href="#/sentinel"><h3>Sentinel</h3><p>Capped, expiring token allowances. A spender flagged on one chain is blocked on every chain by one reactive transaction.</p><span class="track">Set It and Forget It</span></a>
+        <a class="module" href="#/alerts"><h3>Alerts</h3><p>Price, percentage-move and regime alerts that end as an on-chain event and, if you want, a call to your own contract.</p><span class="track">Set It and Forget It</span></a>
+        <a class="module" href="#/network"><h3>Network</h3><p>Reactive contract health, every callback paired with its result, gas limits, and the full list of deployed contracts.</p><span class="track">all</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ NOUS -->
+  <main data-page="nous" hidden>
+    <section class="panel span-all" id="nous">
+      <div class="panel-head">
+        <h2>Live regime per pool</h2>
+        <p class="sub">Post-hysteresis regime from <code>regimeOfChain()</code>, the last classifications and the logit history for each registered pool.</p>
+      </div>
+      <div class="regimes" id="regimes"></div>
+    </section>
+
+    <section class="panel span-2">
+      <div class="panel-head"><h2>How a swap is classified</h2></div>
+      <ol class="steps">
+        <li><b>Features.</b> <code>Features.step</code> turns the swap log into eight Q12 numbers (×4096). Ticks are log-prices, so tick deltas are log-returns and the contract never needs a logarithm.</li>
+        <li><b>Network.</b> 8 inputs → 12 ReLU units → 3 logits, int16 weights, evaluated in assembly. About 33k gas per swap.</li>
+        <li><b>Raw vote.</b> The largest logit wins. With <code>minToxicMargin</code> set, a TOXIC vote must beat the next logit by that margin.</li>
+        <li><b>Hysteresis.</b> 2 matching votes in a row to leave CALM, 3 to return to it. This keeps one odd swap from flipping the regime.</li>
+        <li><b>Push.</b> A regime change is sent to the <code>RegimeOracle</code> on the pool's chain with a sequence number, so a late callback cannot roll it back.</li>
+      </ol>
+      <table class="ref">
+        <thead><tr><th>#</th><th>Feature</th><th>Definition</th><th>Clamp</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>return</td><td><code>(tick − lastTick) / 100</code></td><td></td></tr>
+          <tr><td>2</td><td>shock</td><td><code>|r| / EMA|r|</code></td><td>16</td></tr>
+          <tr><td>3</td><td>size</td><td><code>|amount0| / EMA size</code></td><td>16</td></tr>
+          <tr><td>4</td><td>gap</td><td>minutes since the last swap, from block delta × block time</td><td></td></tr>
+          <tr><td>5</td><td>streak</td><td>signed run of same-direction swaps / 4</td><td></td></tr>
+          <tr><td>6</td><td>acceleration</td><td><code>(r − lastR) / 100</code></td><td></td></tr>
+          <tr><td>7</td><td>liquidity change</td><td>relative change of pool liquidity</td><td>±1</td></tr>
+          <tr><td>8</td><td>volatility level</td><td><code>EMA|r| / 10</code></td><td>16</td></tr>
+        </tbody>
+      </table>
+      <p class="note">EMAs use α = 1/16. Hidden unit 3 never activates on the training data, so the shipped model effectively has 11 hidden units; retraining would change the pinned hash, so it stays as trained.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>What the regime changes</h2></div>
+      <table class="ref">
+        <thead><tr><th>Where</th><th>In TOXIC</th></tr></thead>
+        <tbody>
+          <tr><td>TRAIL stop</td><td>distance shrinks to <code>toxicTighten</code>% of normal</td></tr>
+          <tr><td>HF_GUARD</td><td>fires at the softer health line</td></tr>
+          <tr><td>BUY_DIP</td><td>optionally waits</td></tr>
+          <tr><td>DCA</td><td>deferred until the regime clears</td></tr>
+          <tr><td>Pool fee</td><td>1.00% (CALM 0.05%, VOLATILE 0.30%)</td></tr>
+          <tr><td>Alerts</td><td><code>REGIME_IS</code> alerts fire</td></tr>
+        </tbody>
+      </table>
+      <p class="note">If the oracle has no regime, or a VOLATILE/TOXIC entry is older than <code>maxStale</code>, the fee policy charges the 0.30% fallback.</p>
+    </section>
+
+    <section class="panel span-all">
+      <div class="panel-head">
+        <h2>Model quality</h2>
+        <p class="sub">Offline test split, read from <code>ml/metrics.json</code>. Reported as measured, including the weak TOXIC recall.</p>
+      </div>
+      <div id="model-metrics"></div>
+    </section>
+
+    <section class="panel span-all" id="classifications">
+      <div class="panel-head">
+        <h2>Recent classifications</h2>
+        <p class="sub"><em>raw</em> is the vote for that swap; <em>regime</em> is the state after hysteresis. Logits are shown divided by 4096.</p>
+      </div>
+      <div class="table-wrap" id="cls-table"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================ REFLEX -->
+  <main data-page="reflex" hidden>
+    <section class="panel span-2">
+      <div class="panel-head"><h2>Trigger kinds</h2></div>
+      <table class="ref">
+        <thead><tr><th>Kind</th><th>Escrow</th><th>Fires when</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td>STOP</td><td>mETH</td><td>tick ≤ level</td><td>sells for mUSD</td></tr>
+          <tr><td>TAKE</td><td>mETH</td><td>tick ≥ level</td><td>sells for mUSD</td></tr>
+          <tr><td>TRAIL</td><td>mETH</td><td>tick ≤ peak − distance (peak kept on Lasna)</td><td>sells; distance tightens in TOXIC</td></tr>
+          <tr><td>RANGE</td><td>mETH</td><td>tick leaves [low, high]</td><td>sells</td></tr>
+          <tr><td>BUY_DIP</td><td>mUSD</td><td>tick ≤ level</td><td>buys mETH; may wait in TOXIC</td></tr>
+          <tr><td>HF_GUARD</td><td>none</td><td>loan health ≤ hard line (soft line in TOXIC)</td><td>sells part of the collateral to repay debt</td></tr>
+        </tbody>
+      </table>
+      <h3 class="subhead">Options</h3>
+      <ul class="facts-list">
+        <li><b>Bracket</b>: a stop and a take on one escrow; the first to fire closes the other.</li>
+        <li><b>Ladder</b>: up to 8 take-profit legs splitting one amount.</li>
+        <li><b>Confirmation</b>: K crossing swaps in a row before firing, against wicks.</li>
+        <li><b>Expiry</b>: after <code>validUntil</code> anyone may close it and the escrow goes back to the owner.</li>
+        <li><b>Cross-chain</b>: watch one chain's pool, execute on the other; a <code>maxAge</code> bound refuses old observations.</li>
+        <li><b>TWAP guard</b>: refuse to fill while spot is more than N ticks from the pool's TWAP, so a one-block spike cannot trigger a stop.</li>
+        <li><b>Operators, labels, transfer</b>: delegates may manage a trigger but proceeds and refunds only go to the owner.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Skip reasons</h2><p class="sub">The executor refuses a callback with one of these. Transient ones are re-armed on Lasna and retried on the next swap.</p></div>
+      <table class="ref" id="skip-legend"></table>
+      <h3 class="subhead">Limits</h3>
+      <ul class="facts-list">
+        <li>32 armed triggers per market, 8 per owner per market</li>
+        <li>4 callbacks per <code>react()</code>, the rest wait for the next swap</li>
+        <li>no answer within 600 s: re-armed (reason 255)</li>
+        <li>fee on proceeds at most 1%</li>
+      </ul>
+    </section>
+
+    <section class="panel span-all" id="reflex">
+      <div class="panel-head">
+        <h2>Triggers</h2>
+        <p class="sub">From <code>ReflexExecutor</code> logs on Unichain Sepolia and Base Sepolia.</p>
+      </div>
+      <div class="table-wrap" id="trigger-table"></div>
+      <h3 class="subhead">Guarded loans</h3>
+      <p class="sub">Health = collateral value × 80% ÷ debt, priced off the Pronoia pool. The guard recomputes its lines when the loan changes and closes when the loan is repaid or given another guardian.</p>
+      <div class="table-wrap" id="loans-table"></div>
+    </section>
+
+    <section class="panel span-all" id="latency">
+      <div class="panel-head">
+        <h2>Full-loop latency</h2>
+        <p class="sub">Callback block time minus the origin swap's block time, recorded by <code>LatencyLedger</code> on the same chain. Timestamps only, as the Base Sepolia rule requires. The table covers the lookback window; the histogram covers every measurement.</p>
+      </div>
+      <div id="latency-summary"></div>
+      <div class="table-wrap" id="latency-table"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================ ORDERS -->
+  <main data-page="orders" hidden>
+    <section class="panel span-2">
+      <div class="panel-head"><h2>Order kinds</h2></div>
+      <table class="ref">
+        <thead><tr><th>Kind</th><th>Runs on</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>DCA</td><td>cron</td><td>buy or sell a fixed amount every period; deferred while TOXIC</td></tr>
+          <tr><td>DCA_CAPPED</td><td>cron</td><td>DCA that only buys at or below a price cap (sells at or above a floor)</td></tr>
+          <tr><td>SPLIT</td><td>incoming transfer</td><td>splits a paycheck among up to 4 addresses by basis points; your own top-ups are not paychecks</td></tr>
+          <tr><td>RECURRING</td><td>cron</td><td>pays a fixed amount to one address every period, optional run limit</td></tr>
+          <tr><td>REBALANCE</td><td>pool swaps</td><td>keeps the mETH value share inside target ± band</td></tr>
+          <tr><td>PRICE_EXIT</td><td>pool swaps</td><td>one-time sale of a share of mETH once price falls to a floor</td></tr>
+          <tr><td>ALLOWANCE</td><td>spender</td><td>a named spender pulls up to a limit per period itself</td></tr>
+          <tr><td>DEADMAN</td><td>cron</td><td>after a silence the switch arms; after a grace period the heirs are paid; any owner action disarms it</td></tr>
+          <tr><td>DEADMAN_LINK</td><td>other vault</td><td>pays heirs here when a dead-man switch elsewhere pays out, if this owner is silent too</td></tr>
+          <tr><td>BREAKER</td><td>outflows</td><td>freezes the vault when outflows in a window exceed a limit; only the guardian unfreezes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Vault safety</h2></div>
+      <ul class="facts-list">
+        <li><b>Stolen key</b>: while a breaker is active, new orders and allowlist loosening wait one breaker window, so the guardian can freeze first.</li>
+        <li><b>Allowlist</b>: withdrawals only to approved addresses; adding waits, removing is immediate.</li>
+        <li><b>Recovery</b>: a recovery address may take over after at least a day of owner silence, never while frozen.</li>
+        <li><b>Panic</b>: <code>pauseAll</code> pauses every order except the breaker in one call.</li>
+        <li><b>Retries</b>: a proposal with no answer is retried after 600 s; a skipped timed order backs off 600 s.</li>
+      </ul>
+    </section>
+
+    <section class="panel span-all" id="orders">
+      <div class="panel-head">
+        <h2>Orders</h2>
+        <p class="sub">Parameters are decoded from the <code>OrderSet</code> bytes and revert reasons from <code>PronoiaVault</code> errors. UNFROZEN (guardian) and PULL (spender) are direct transactions; everything else arrives as a callback.</p>
+      </div>
+      <div class="split">
+        <div class="table-wrap" id="orders-table"></div>
+        <div class="feed" id="orders-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ SENTINEL -->
+  <main data-page="sentinel" hidden>
+    <section class="panel span-2">
+      <div class="panel-head"><h2>How it works</h2></div>
+      <ol class="steps">
+        <li><b>Grant.</b> You approve <code>GuardedAllowance</code> once per token, then grant each spender a cap per period and an expiry. The spender pulls through <code>spend</code>; it never holds a raw approval.</li>
+        <li><b>Flag.</b> A curator flags a spender on a <code>ThreatFeed</code> with a severity and a reason code.</li>
+        <li><b>Broadcast.</b> <code>SentinelReactive</code> on Lasna sees the log. At or above the minimum severity it sends a block callback to every guard on every chain.</li>
+        <li><b>Block.</b> Each guard refuses that spender's pulls and new grants to it. Your grants stay in place.</li>
+        <li><b>Clear.</b> The spender is unblocked only after every feed that flagged it has cleared it.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Reference</h2></div>
+      <table class="ref">
+        <thead><tr><th>Severity</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>low: recorded, not broadcast by default</td></tr>
+          <tr><td>2</td><td>high: blocks everywhere (default minimum)</td></tr>
+          <tr><td>3</td><td>critical: blocks everywhere</td></tr>
+        </tbody>
+      </table>
+      <ul class="facts-list">
+        <li>up to 8 feeds and 8 guards per reactive contract</li>
+        <li>up to 64 grants per owner</li>
+        <li>a removed curator cannot clear its old flags</li>
+      </ul>
+    </section>
+
+    <section class="panel span-all" id="sentinel">
+      <div class="panel-head"><h2>Spenders</h2></div>
+      <div class="split">
+        <div class="table-wrap" id="sentinel-table"></div>
+        <div class="feed" id="sentinel-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ ALERTS -->
+  <main data-page="alerts" hidden>
+    <section class="panel span-2">
+      <div class="panel-head"><h2>Alert kinds</h2></div>
+      <table class="ref">
+        <thead><tr><th>Kind</th><th>Level means</th><th>Fires when</th></tr></thead>
+        <tbody>
+          <tr><td>PRICE_ABOVE</td><td>tick</td><td>pool tick ≥ level (checked again on the live pool)</td></tr>
+          <tr><td>PRICE_BELOW</td><td>tick</td><td>pool tick ≤ level</td></tr>
+          <tr><td>REGIME_IS</td><td>regime 0-2</td><td>the Nous oracle reports that regime</td></tr>
+          <tr><td>MOVE_BPS</td><td>basis points</td><td>price moved at least that much since creation or the last fire</td></tr>
+        </tbody>
+      </table>
+      <ul class="facts-list">
+        <li><b>Repeat</b>: re-arms after firing and waits <code>cooldown</code> seconds.</li>
+        <li><b>Expiry</b>: past <code>validUntil</code> the alert is closed and its slot freed.</li>
+        <li><b>Hook</b>: an optional contract called with 60k gas; if it fails, <code>AlertHookFailed</code> is logged and the alert still counts.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Skip reasons</h2></div>
+      <table class="ref">
+        <tbody>
+          <tr><td>1</td><td>INACTIVE</td><td>final</td></tr>
+          <tr><td>2</td><td>EXPIRED</td><td>final</td></tr>
+          <tr><td>3</td><td>COOLDOWN</td><td>transient</td></tr>
+          <tr><td>4</td><td>NOT_MET</td><td>transient</td></tr>
+          <tr><td>255</td><td>TIMEOUT</td><td>re-armed after 600 s without an answer</td></tr>
+        </tbody>
+      </table>
+      <ul class="facts-list">
+        <li>32 armed alerts per book, 8 per owner</li>
+        <li>4 fires per <code>react()</code></li>
+        <li>32 alerts per owner in a book</li>
+      </ul>
+    </section>
+
+    <section class="panel span-all" id="alerts">
+      <div class="panel-head"><h2>Alerts</h2><p class="sub">Status and fire count come from <code>getAlert()</code> when the call succeeds, otherwise from logs.</p></div>
+      <div class="split">
+        <div class="table-wrap" id="alerts-table"></div>
+        <div class="feed" id="alerts-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ NETWORK -->
+  <main data-page="network" hidden>
+    <section class="panel span-all" id="reactive">
+      <div class="panel-head">
+        <h2>Reactive contracts</h2>
+        <p class="sub">Balance, subscriptions and callbacks of <code>ReflexReactive</code> and <code>OrdersReactive</code> on Lasna, and the events that explain what <code>react()</code> held back: deferred by the fire cap, re-armed, rejected, or dropped by the callback budget.</p>
+      </div>
+      <div class="split">
+        <div class="rc-cards" id="rc-cards"></div>
+        <div class="feed" id="rc-feed"></div>
+      </div>
+    </section>
+
+    <section class="panel span-all" id="pipeline">
+      <div class="panel-head">
+        <h2>Callback pipeline</h2>
+        <p class="sub">Each proposal on Lasna paired with the destination log its callback produced. Leg times come from two chains' block timestamps, so allow 1-2 s of clock skew.</p>
+      </div>
+      <div id="pipe-summary"></div>
+      <div class="table-wrap" id="pipe-table"></div>
+    </section>
+
+    <section class="panel span-2">
+      <div class="panel-head"><h2>Callback gas limits</h2><p class="sub">The proxy keeps 130k of each limit; tests check every measured callback fits in the rest.</p></div>
+      <table class="ref">
+        <thead><tr><th>Callback</th><th class="num">Limit</th></tr></thead>
+        <tbody>
+          <tr><td>Reflex execute (swap + ledger)</td><td class="num">450,000</td></tr>
+          <tr><td>HF_GUARD deleverage</td><td class="num">600,000</td></tr>
+          <tr><td>RegimeOracle update (+3 listeners × 60k)</td><td class="num">600,000</td></tr>
+          <tr><td>DCA / DCA_CAPPED</td><td class="num">400,000</td></tr>
+          <tr><td>SPLIT, REBALANCE</td><td class="num">450,000</td></tr>
+          <tr><td>ARM / FREEZE</td><td class="num">300,000</td></tr>
+          <tr><td>SUCCESSION (4 heirs, 2 tokens + ETH)</td><td class="num">700,000</td></tr>
+          <tr><td>RECURRING pay</td><td class="num">350,000</td></tr>
+          <tr><td>PRICE_EXIT</td><td class="num">400,000</td></tr>
+          <tr><td>Sentinel block / unblock</td><td class="num">200,000</td></tr>
+          <tr><td>Alert fire (with hook)</td><td class="num">250,000</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>react() budget</h2></div>
+      <ul class="facts-list">
+        <li>hard cap per reactive tx: 900,000 gas</li>
+        <li>Reflex worst case, 32 armed + MLP + 4 callbacks: ~104k</li>
+        <li>Alerts worst case, 32 armed, 4 fire: ~237k</li>
+        <li>Sentinel flag to 8 guards: ~122k</li>
+        <li>Lasna cost: ~0.045 lREACT per react at ~112 gwei</li>
+      </ul>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================ CONTRACTS -->
+  <main data-page="contracts" hidden>
+    <section class="panel span-all" id="contracts">
+      <div class="panel-head">
+        <h2>Deployed</h2>
+        <p class="sub">Every address in <code>config/deployments/</code> on each chain, merged with the <code>PronoiaRegistry</code> entries (name, version, deprecation) where one is deployed. Live columns come from view calls; a failed call shows n/a.</p>
+      </div>
+      <div class="table-wrap" id="contracts-table"></div>
+    </section>
+
+    <section class="panel span-all">
+      <div class="panel-head">
+        <h2>Source catalog</h2>
+        <p class="sub">Every contract, library and interface in <code>src/</code>: functions, events, errors, constants and their NatSpec, generated from the build output by <code>tools/web/catalog.py</code>. Argument-free views are called live when the contract is deployed.</p>
+      </div>
+      <div class="explorer">
+        <aside>
+          <input type="search" id="cat-search" placeholder="Filter contracts or functions" />
+          <div id="cat-list"></div>
+        </aside>
+        <div id="cat-detail"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ EVENTS -->
+  <main data-page="events" hidden>
+    <section class="panel span-all">
+      <div class="panel-head">
+        <h2>Every event</h2>
+        <p class="sub">All event signatures in the code, which contract emits each one, and its topic0. Reactive contracts subscribe by topic0, so this is also the list of things that can start a loop.</p>
+      </div>
+      <input type="search" id="ev-search" placeholder="Filter by name, contract or topic0" />
+      <div class="table-wrap" id="ev-table"></div>
+    </section>
+    <section class="panel span-all">
+      <div class="panel-head"><h2>Every custom error</h2><p class="sub">Selectors as they appear in revert data and in <code>OrderSkipped</code> reasons.</p></div>
+      <div class="table-wrap" id="err-table"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================ CONFIG -->
+  <main data-page="config" hidden>
+    <section class="panel span-2">
+      <div class="panel-head"><h2>Chains</h2><p class="sub"><code>config/chains.json</code></p></div>
+      <div class="table-wrap" id="cfg-chains"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Callback proxies</h2><p class="sub"><code>config/proxies.json</code></p></div>
+      <div class="table-wrap" id="cfg-proxies"></div>
+    </section>
+    <section class="panel span-all">
+      <div class="panel-head"><h2>Cron topics</h2><p class="sub"><code>config/cron.json</code>. Each tick is billed; <code>OrdersReactive.setCron(0)</code> stops it.</p></div>
+      <div class="table-wrap" id="cfg-cron"></div>
+    </section>
+    <section class="panel span-all">
+      <div class="panel-head"><h2>Deployment files</h2><p class="sub">Raw contents of <code>config/deployments/*.json</code> as the scripts wrote them.</p></div>
+      <div id="cfg-deploy"></div>
+    </section>
+    <section class="panel span-all">
+      <div class="panel-head"><h2>Replay segment</h2><p class="sub"><code>config/replay.json</code>: the recorded mainnet flow the demo replays on testnet, and the regimes the integer model expects on it.</p></div>
+      <div id="cfg-replay"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================ TESTS -->
+  <main data-page="tests" hidden>
+    <section class="panel span-all">
+      <div class="panel-head">
+        <h2>Features and the tests behind them</h2>
+        <p class="sub">From the last run of <code>python3 tools/features/check.py</code>, which runs <code>forge test</code> and writes <code>web/features.json</code>. Each feature counts only if its named test passed.</p>
+      </div>
+      <div class="kpis small" id="tests-kpis"></div>
+      <div class="split">
+        <div><input type="search" id="feat-search" placeholder="Filter features" /><div class="table-wrap" id="feat-table"></div></div>
+        <div class="table-wrap" id="suite-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Read from public RPCs; no backend or indexer.</div>
+    <div class="foot-controls">
+      <span id="sync">never synced</span>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
