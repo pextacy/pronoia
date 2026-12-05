@@ -1823,7 +1823,7 @@ function sparkline(rows) {
       return `<polyline fill="none" stroke="${colors[k]}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${pts}" />`;
     })
     .join("");
-  const zero = `<line x1="${PAD}" x2="${W - PAD}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="#2c333d" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" />`;
+  const zero = `<line x1="${PAD}" x2="${W - PAD}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--rule)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" />`;
   const bw = (W - PAD * 2) / n;
   const strip = rows
     .map(
@@ -2917,7 +2917,23 @@ function kpi(label, value, sub, href) {
   return `<a class="kpi" href="${href}"><span class="k">${label}</span><span class="v">${value}</span><span class="s">${sub ?? ""}</span></a>`;
 }
 
+function renderTape() {
+  const el = document.getElementById("tape");
+  if (!el) return;
+  const last = S.cls.slice(-96);
+  if (!last.length) {
+    el.innerHTML = '<span class="tape-k">Regime tape</span><span class="tape-empty">no swaps yet</span>';
+    return;
+  }
+  const n = [0, 0, 0];
+  for (const c of last) n[c.regime] = (n[c.regime] ?? 0) + 1;
+  el.innerHTML = `<span class="tape-k">Regime tape · last ${last.length} swaps</span><div class="tape-row">${last
+    .map((c) => `<i class="r-${c.regime}"></i>`)
+    .join("")}</div><span class="tape-legend">${REGIME.map((r, i) => `<b class="r-${i}">${r.toLowerCase()} ${n[i]}</b>`).join("")}</span>`;
+}
+
 function renderOverview() {
+  renderTape();
   const el = document.getElementById("ov-kpis");
   if (!el) return;
   const live = (cid) => S.status[cid]?.state === "ok";

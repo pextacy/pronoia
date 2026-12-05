@@ -6,14 +6,15 @@
   <title>Pronoia · on-chain dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23e8dcc4' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%235fd3b0'/%3E%3C/svg%3E" />
 </head>
 <body>
+  <aside class="side">
   <header class="top">
     <div class="brand">
-      <h1><a href="#/" class="home">Pronoia</a> <span class="greek">πρόνοια</span></h1>
+      <h1><a href="#/" class="home">Pronoia</a> </h1>
       <p class="tag">Stop-losses, standing orders, approval guards and alerts that run without keeper bots, driven by a neural network inside a Reactive Network contract.</p>
     </div>
     <div class="honest">
@@ -36,7 +37,10 @@
     <a href="#/config" data-page="config">Config</a>
     <a href="#/tests" data-page="tests">Tests</a>
   </nav>
+    <div class="tape" id="tape" title="Regime of the latest classified swaps, oldest left"></div>
+  </aside>
 
+  <div class="content">
   <section class="statusbar" id="status">
     <div class="loading">Loading deployments…</div>
   </section>
@@ -477,6 +481,7 @@
     </div>
   </footer>
 
+  </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>
