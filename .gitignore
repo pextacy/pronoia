@@ -5,3 +5,10 @@ ml/.venv/
 __pycache__/
 node_modules/
 .DS_Store
+.env
+.env.*
+*.pem
+*.key
+keystores/
+.vscode/
+.idea/
