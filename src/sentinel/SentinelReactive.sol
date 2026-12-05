@@ -20,7 +20,7 @@ contract SentinelReactive is PronoiaReactive, ISentinelEvents {
     /// @notice Cap on registered feeds (one bit each in `Threat.feedMask`).
     uint256 public constant MAX_FEEDS = 8;
     /// @notice Gas limit of every block and unblock callback.
-    uint64 public constant CALLBACK_GAS = 200_000;
+    uint64 public constant CALLBACK_GAS = 400_000;
 
     /// @notice A watched contract on a destination chain.
     struct Endpoint {

@@ -1,0 +1,240 @@
+{
+  "generatedAt": "2026-12-05T15:49:29.506Z",
+  "lasna": {
+    "explorer": "https://lasna.reactscan.net",
+    "toBlock": 10023942,
+    "reflex": {
+      "address": "0xA0930418C342AC8c96AAA433CbD39b878F7c1f25",
+      "url": "https://lasna.reactscan.net/address/0xA0930418C342AC8c96AAA433CbD39b878F7c1f25",
+      "fromBlock": 10023117,
+      "RegimeClassified": 65,
+      "byRegime": {
+        "CALM": 28,
+        "VOLATILE": 31,
+        "TOXIC": 6
+      },
+      "Proposed": 8,
+      "ActionProposed": 0,
+      "CallbackRequested": 13,
+      "lastRegime": {
+        "tx": "0x11d1be1cd9c7cc4325f56c30d08288c1701059b2226aed880fb37186008ec51c",
+        "regime": "CALM",
+        "url": "https://lasna.reactscan.net/tx/0x11d1be1cd9c7cc4325f56c30d08288c1701059b2226aed880fb37186008ec51c"
+      }
+    },
+    "orders": {
+      "address": "0x094623a0752F5C8D68aB105dFCb9eEd63fE0729c",
+      "url": "https://lasna.reactscan.net/address/0x094623a0752F5C8D68aB105dFCb9eEd63fE0729c",
+      "fromBlock": 10023117,
+      "RegimeClassified": 0,
+      "byRegime": {
+        "CALM": 0,
+        "VOLATILE": 0,
+        "TOXIC": 0
+      },
+      "Proposed": 0,
+      "ActionProposed": 3,
+      "CallbackRequested": 3,
+      "lastRegime": null
+    }
+  },
+  "chains": {
+    "1301": {
+      "chain": "Unichain Sepolia",
+      "toBlock": 69633343,
+      "executor": {
+        "address": "0x1a71f9B34c5790955623031E6639E1D61F255178",
+        "url": "https://sepolia.uniscan.xyz/address/0x1a71f9B34c5790955623031E6639E1D61F255178",
+        "Fired": 5,
+        "Skipped": 0,
+        "Measured": 5
+      },
+      "hub": {
+        "address": "0x99AfD4696dEfE19F57038Bb9D136Af8Cd45f73D6",
+        "url": "https://sepolia.uniscan.xyz/address/0x99AfD4696dEfE19F57038Bb9D136Af8Cd45f73D6",
+        "OrderExecuted": 2,
+        "OrderSkipped": 1,
+        "byAction": {
+          "SPLIT": 1,
+          "ARMED": 1
+        }
+      }
+    },
+    "84532": {
+      "chain": "Base Sepolia",
+      "toBlock": 67819842,
+      "executor": {
+        "address": "0xC60cB40ceb1049E20aC793045bEdDb98279Cfa75",
+        "url": "https://sepolia.basescan.org/address/0xC60cB40ceb1049E20aC793045bEdDb98279Cfa75",
+        "Fired": 3,
+        "Skipped": 0,
+        "Measured": 3
+      },
+      "hub": {
+        "address": "0x46E7caaBB61f6Bb27f78973c6666e21CEE8B1d00",
+        "url": "https://sepolia.basescan.org/address/0x46E7caaBB61f6Bb27f78973c6666e21CEE8B1d00",
+        "OrderExecuted": 0,
+        "OrderSkipped": 0,
+        "byAction": {}
+      }
+    }
+  },
+  "rows": [
+    {
+      "kind": "Fired",
+      "chainId": 1301,
+      "detail": "trigger 1 regime CALM tick 80055 eff 80062",
+      "originTx": "0x8ceda1fe8bbe08c1d6fdff071405fc95fe6e06540a5906c3ce996a406a12299c",
+      "originTxUrl": "https://sepolia.uniscan.xyz/tx/0x8ceda1fe8bbe08c1d6fdff071405fc95fe6e06540a5906c3ce996a406a12299c",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0x5fa4206309025653e43c2d69ba805687b720e8ba89df975e2414969410569a47",
+      "callbackTxUrl": "https://sepolia.uniscan.xyz/tx/0x5fa4206309025653e43c2d69ba805687b720e8ba89df975e2414969410569a47",
+      "callbackBlock": 69632683,
+      "callbackTs": 1796485111,
+      "latencySec": 3
+    },
+    {
+      "kind": "Fired",
+      "chainId": 1301,
+      "detail": "trigger 2 regime VOLATILE tick 80043 eff 80050",
+      "originTx": "0xa37251f775394b21ebd5bd40843c3fbfb6c4f35e5fff55908a720271f056c9c6",
+      "originTxUrl": "https://sepolia.uniscan.xyz/tx/0xa37251f775394b21ebd5bd40843c3fbfb6c4f35e5fff55908a720271f056c9c6",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0xfd159b98a65f58ec9635a1ae05b6eedc9caacb9ca6324bbb0f89b8e1962f8aec",
+      "callbackTxUrl": "https://sepolia.uniscan.xyz/tx/0xfd159b98a65f58ec9635a1ae05b6eedc9caacb9ca6324bbb0f89b8e1962f8aec",
+      "callbackBlock": 69632686,
+      "callbackTs": 1796485114,
+      "latencySec": 2
+    },
+    {
+      "kind": "Fired",
+      "chainId": 1301,
+      "detail": "trigger 3 regime VOLATILE tick 80030 eff 80037",
+      "originTx": "0x4d4bb3410d51dee823cfc0d50d78130681dca1fc39b2dcdbcb84ff9047e18004",
+      "originTxUrl": "https://sepolia.uniscan.xyz/tx/0x4d4bb3410d51dee823cfc0d50d78130681dca1fc39b2dcdbcb84ff9047e18004",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0xcd5eba7977ee33f473ddaa2ebe86c299269f2ab30f05100094e8892b0457fd68",
+      "callbackTxUrl": "https://sepolia.uniscan.xyz/tx/0xcd5eba7977ee33f473ddaa2ebe86c299269f2ab30f05100094e8892b0457fd68",
+      "callbackBlock": 69632867,
+      "callbackTs": 1796485295,
+      "latencySec": 2
+    },
+    {
+      "kind": "Fired",
+      "chainId": 1301,
+      "detail": "trigger 4 regime VOLATILE tick 80018 eff 80025",
+      "originTx": "0x65bf5b653861cb316977d2c276eab795cd6e2ba04819c31a3f1b5cc3ea397738",
+      "originTxUrl": "https://sepolia.uniscan.xyz/tx/0x65bf5b653861cb316977d2c276eab795cd6e2ba04819c31a3f1b5cc3ea397738",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0x73af63e42c6d053d0d1d3f050bdf3330f58b7933264d3d6ea1bafaacede02498",
+      "callbackTxUrl": "https://sepolia.uniscan.xyz/tx/0x73af63e42c6d053d0d1d3f050bdf3330f58b7933264d3d6ea1bafaacede02498",
+      "callbackBlock": 69632871,
+      "callbackTs": 1796485299,
+      "latencySec": 2
+    },
+    {
+      "kind": "Fired",
+      "chainId": 1301,
+      "detail": "trigger 5 regime TOXIC tick 80015 eff 80016",
+      "originTx": "0x8bd2085f405d4f1f512cbdbe2c3c3bcd80239e60fffebaf8393659cb86246cca",
+      "originTxUrl": "https://sepolia.uniscan.xyz/tx/0x8bd2085f405d4f1f512cbdbe2c3c3bcd80239e60fffebaf8393659cb86246cca",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0xb46cd0af4f0e988e0e3c831dadac36148908a6923b875eefe035d39f1858714f",
+      "callbackTxUrl": "https://sepolia.uniscan.xyz/tx/0xb46cd0af4f0e988e0e3c831dadac36148908a6923b875eefe035d39f1858714f",
+      "callbackBlock": 69633005,
+      "callbackTs": 1796485433,
+      "latencySec": 3
+    },
+    {
+      "kind": "OrderExecuted",
+      "chainId": 1301,
+      "detail": "vault 0x18979272…e6eb order 2 SPLIT",
+      "originTx": null,
+      "originTxUrl": null,
+      "originNote": "incoming Transfer",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0xda857c35d4f67d3fe7b0b8a59ed8a646eae34a9299a442dadbdd5e6b563f1887",
+      "callbackTxUrl": "https://sepolia.uniscan.xyz/tx/0xda857c35d4f67d3fe7b0b8a59ed8a646eae34a9299a442dadbdd5e6b563f1887",
+      "callbackBlock": 69633079,
+      "callbackTs": 1796485507,
+      "latencySec": null
+    },
+    {
+      "kind": "OrderExecuted",
+      "chainId": 1301,
+      "detail": "vault 0x199f2275…85AE order 1 ARMED",
+      "originTx": null,
+      "originTxUrl": null,
+      "originNote": "Lasna cron tick",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0x498a42991e1faf5d2d456f0043f48517425041956b6f92b5cd352c9a23d5b1d5",
+      "callbackTxUrl": "https://sepolia.uniscan.xyz/tx/0x498a42991e1faf5d2d456f0043f48517425041956b6f92b5cd352c9a23d5b1d5",
+      "callbackBlock": 69633297,
+      "callbackTs": 1796485725,
+      "latencySec": null
+    },
+    {
+      "kind": "Fired",
+      "chainId": 84532,
+      "detail": "trigger 1 regime CALM tick 80055 eff 80062",
+      "originTx": "0x7af3a8e13efe5ba143f5133882fc786935fc11f555a90667a40f6089d22b410f",
+      "originTxUrl": "https://sepolia.basescan.org/tx/0x7af3a8e13efe5ba143f5133882fc786935fc11f555a90667a40f6089d22b410f",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0x3b99e848ab02b7386e07feb9041c5b168f09348819d86480a473e6ff1b5692db",
+      "callbackTxUrl": "https://sepolia.basescan.org/tx/0x3b99e848ab02b7386e07feb9041c5b168f09348819d86480a473e6ff1b5692db",
+      "callbackBlock": 67816991,
+      "callbackTs": 1796485267,
+      "latencySec": 1
+    },
+    {
+      "kind": "Fired",
+      "chainId": 84532,
+      "detail": "trigger 2 regime VOLATILE tick 80031 eff 80050",
+      "originTx": "0x7d1756a21b42a431e9da235e7cb14d276dadf4fab8bcc902deab2032807507b9",
+      "originTxUrl": "https://sepolia.basescan.org/tx/0x7d1756a21b42a431e9da235e7cb14d276dadf4fab8bcc902deab2032807507b9",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0xd1f18ebc35aa4fb39c0790d3cb4b79998bd7a34de01d8c56b08ae79a20a474aa",
+      "callbackTxUrl": "https://sepolia.basescan.org/tx/0xd1f18ebc35aa4fb39c0790d3cb4b79998bd7a34de01d8c56b08ae79a20a474aa",
+      "callbackBlock": 67817003,
+      "callbackTs": 1796485269,
+      "latencySec": 1
+    },
+    {
+      "kind": "Fired",
+      "chainId": 84532,
+      "detail": "trigger 3 regime VOLATILE tick 80030 eff 80038",
+      "originTx": "0x5b5419ad5559e95273c2f0aad7f9612f1ea3ae7e53f1320e38f70831f1b1e9da",
+      "originTxUrl": "https://sepolia.basescan.org/tx/0x5b5419ad5559e95273c2f0aad7f9612f1ea3ae7e53f1320e38f70831f1b1e9da",
+      "reactiveTx": null,
+      "reactiveTxUrl": null,
+      "lasnaBlock": null,
+      "callbackTx": "0x657f3b11c4e3bffe369d6c8df1164db29133cfcd46d6b27632ff5dca6806ffb4",
+      "callbackTxUrl": "https://sepolia.basescan.org/tx/0x657f3b11c4e3bffe369d6c8df1164db29133cfcd46d6b27632ff5dca6806ffb4",
+      "callbackBlock": 67817007,
+      "callbackTs": 1796485270,
+      "latencySec": 1
+    }
+  ],
+  "reactiveLookup": {
+    "rnkCalls": 226,
+    "disabled": false
+  }
+}

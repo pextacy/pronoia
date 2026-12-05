@@ -30,7 +30,7 @@ contract AlertsReactive is PronoiaReactive, IAlertsReactiveEvents {
     /// @notice Cap on callbacks per react(). Leftovers stay armed for the next log.
     uint256 public constant MAX_FIRES = 4;
     /// @notice Gas limit of each `fire` callback (hook stipend included).
-    uint64 public constant GAS_FIRE = 250_000;
+    uint64 public constant GAS_FIRE = 400_000;
     /// @notice A proposed alert with no answer from the book after this long is armed again, so
     ///         a lost callback can neither silence it nor hold its slot for good.
     uint256 public constant PROPOSAL_TIMEOUT = 600;

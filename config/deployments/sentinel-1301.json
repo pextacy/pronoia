@@ -1,6 +1,6 @@
 {
-  "guardedAllowance": "0xf5fdDDc43f0C9B206AcC5EE323f99E4096931106",
+  "guardedAllowance": "0x4be881d61af322a9c6f5ACd0967EA46e4Cf0A392",
   "proxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
-  "startBlock": 69631803,
-  "threatFeed": "0x5C5a2bf81415Bf421Cf9FD9b353e9Ca262B1522D"
+  "startBlock": 69633214,
+  "threatFeed": "0x535322dC80b8E7eAa18dF2E19f4e6f4f70122b1C"
 }

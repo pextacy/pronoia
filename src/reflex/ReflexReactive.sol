@@ -38,8 +38,8 @@ contract ReflexReactive is PronoiaReactive, INousEvents, INousPushEvents {
     /// @notice `Rearmed` reason used when a proposal timed out.
     uint8 public constant REARM_TIMEOUT = 255;
 
-    uint64 public constant GAS_EXECUTE = 450_000;
-    uint64 public constant GAS_HF = 600_000;
+    uint64 public constant GAS_EXECUTE = 750_000; // swap + first-time LatencyLedger slots, cold: ~430k
+    uint64 public constant GAS_HF = 900_000;
     uint64 public constant GAS_ORACLE = 600_000;
 
     struct Market {
