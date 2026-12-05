@@ -1,3 +1,5 @@
+<p><img src="web/logo.svg" alt="Pronoia" width="360" /></p>
+
 # Pronoia
 
 Stop-losses, standing orders, approval guards and alerts that run without keeper bots. A small neural network evaluated inside a Reactive Network contract decides how they behave.
