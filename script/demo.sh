@@ -32,6 +32,9 @@ RPC_LASNA=${RPC_LASNA:-lasna}
 RPC_UNICHAIN=${RPC_UNICHAIN:-unichain_sepolia}
 RPC_BASE=${RPC_BASE:-base_sepolia}
 FORGE_FLAGS=${FORGE_FLAGS:-}
+# Lasna's RPC rejects txs whose fee exceeds 1 lREACT, and forge prices gas there at ~200 gwei
+# (2x the real ~112 gwei). An explicit price keeps large deployments under the cap.
+LASNA_FLAGS=${LASNA_FLAGS:---with-gas-price 115gwei --priority-gas-price 1gwei}
 DEPLOY_DIR="${DEPLOY_DIR:-$ROOT/config/deployments}"
 LASNA_ID=5318007
 
@@ -112,10 +115,12 @@ fscript() {
   shift 3
   resolve_sender
   say "$target $sig $* on chain $c"
-  # shellcheck disable=SC2086 # FORGE_FLAGS is intentionally word-split
+  local extra="$FORGE_FLAGS"
+  if [[ "$c" == "$LASNA_ID" || "$c" == lasna ]]; then extra="$extra $LASNA_FLAGS"; fi
+  # shellcheck disable=SC2086 # flags are intentionally word-split
   forge script "$target" --sig "$sig" "$@" \
     --rpc-url "$(rpc_of "$c")" --account "$ACCOUNT" --password-file "$PW_FILE" \
-    --sender "$SENDER" --slow --broadcast $FORGE_FLAGS
+    --sender "$SENDER" --slow --broadcast $extra
 }
 
 pool_tick() {

@@ -18,6 +18,7 @@
 #   CRON=Cron10                key in config/cron.json (or "off") used by Wire
 #   RPC_LASNA / RPC_UNICHAIN / RPC_BASE   override the foundry.toml rpc aliases
 #   FORGE_FLAGS="--legacy"     extra flags appended to every forge script call
+#   LASNA_FLAGS                extra flags for Lasna only (default: --with-gas-price 115gwei)
 #   FORCE=1                    redeploy even if config/deployments/<chain>.json exists
 #   YES=1                      skip the confirmation prompt
 set -euo pipefail
@@ -33,6 +34,9 @@ RPC_LASNA=${RPC_LASNA:-lasna}
 RPC_UNICHAIN=${RPC_UNICHAIN:-unichain_sepolia}
 RPC_BASE=${RPC_BASE:-base_sepolia}
 FORGE_FLAGS=${FORGE_FLAGS:-}
+# Lasna's RPC rejects txs whose fee exceeds 1 lREACT, and forge prices gas there at ~200 gwei
+# (2x the real ~112 gwei). An explicit price keeps large deployments under the cap.
+LASNA_FLAGS=${LASNA_FLAGS:---with-gas-price 115gwei --priority-gas-price 1gwei}
 DEPLOY_DIR="${DEPLOY_DIR:-$ROOT/config/deployments}"
 LASNA_ID=5318007
 DEST_CHAINS=(1301 84532)
@@ -104,10 +108,12 @@ fscript() {
   local target="$1" sig="$2" rpc="$3"
   shift 3
   resolve_sender
-  # shellcheck disable=SC2086 # FORGE_FLAGS is intentionally word-split
+  local extra="$FORGE_FLAGS"
+  if [[ "$rpc" == "$RPC_LASNA" ]]; then extra="$extra $LASNA_FLAGS"; fi
+  # shellcheck disable=SC2086 # flags are intentionally word-split
   forge script "$target" --sig "$sig" "$@" \
     --rpc-url "$rpc" --account "$ACCOUNT" --password-file "$PW_FILE" \
-    --sender "$SENDER" --broadcast --slow $FORGE_FLAGS
+    --sender "$SENDER" --broadcast --slow $extra
 }
 
 wei() { cast to-wei "$1" ether; }
